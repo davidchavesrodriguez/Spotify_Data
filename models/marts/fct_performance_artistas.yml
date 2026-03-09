@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_performance_artistas
+    description: "Tabla de hechos que resume el rendimiento de los artistas en 2023. Ideal para dashboards de popularidad."
+    columns:
+      - name: ARTISTAS
+        description: "Nombre del artista o grupo de artistas."
+        tests:
+          - unique
+          - not_null
+
+      - name: TOTAL_REPRODUCCIONES
+        description: "Suma total de streams de todas sus canciones en el dataset."
+        tests:
+          - not_null
+
+      - name: PUESTO_RANKING
+        description: "Posición en el ranking mundial basada en reproducciones totales."
+        tests:
+          - not_null

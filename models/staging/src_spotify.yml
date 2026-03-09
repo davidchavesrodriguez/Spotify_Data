@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw_data
+    database: SPOTIFY_RAW
+    schema: STAGING
+    tables:
+      - name: SPOTIFY_DATA_RAW

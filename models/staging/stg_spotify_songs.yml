@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_spotify_songs
+    description: "Capa de staging con los datos de Spotify 2023. Incluye limpieza de nulos en reproducciones y normalización de nombres al castellano."
+    columns:
+      - name: CANCION
+        description: "Nombre de la pista. Nota: Puede haber duplicados si la canción aparece en varios álbumes."
+        tests:
+          - not_null
+
+      - name: ARTISTAS
+        description: "Nombre de los artistas que participan en la canción."
+
+      - name: FECHA_LANZAMIENTO
+        description: "Fecha de lanzamiento calculada a partir de las columnas de año, mes y día."
+        tests:
+          - not_null
+
+      - name: REPRODUCCIONES
+        description: "Número total de streams. Se filtran los valores no numéricos en la vista."
+        tests:
+          - not_null:
+              config:
+                severity: error 
+
+      - name: MODO
+        description: "Tonalidad (Major/Minor)."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Major', 'Minor']
+              config:
+                severity: error
+
+      - name: ENERGIA
+        description: "Porcentaje de energía de la canción."
+        tests:
+          - not_null
